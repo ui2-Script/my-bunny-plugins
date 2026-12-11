@@ -1,0 +1,10 @@
+{
+    "name": "My Private Plugins",
+    "description": "Custom plugins for me",
+    "plugins": [
+        {
+            "name": "Message Buffer",
+            "manifest": "manifest.json"
+        }
+    ]
+}
