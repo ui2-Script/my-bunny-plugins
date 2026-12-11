@@ -6,8 +6,8 @@
             "name": "Message Buffer",
             "description": "Holds the last 3 messages. Sends the oldest when a new one is typed.",
             "authors": [{"name": "P", "id": "0"}],
-            "main": "https://cdn.jsdelivr.net/gh/ui2-Script/my-bunny-plugins@main/index.js",
-            "hash": "6761cec7be5d31ae0d7681060279cc3b0cfe19bb8393080e2513e1167d63eb71",
+            "main": "index.js",
+            "hash": "629124f7f2adad6904d32068e05484463a0f5745b2fcdf9530974751f3995ffd",
             "version": "1.0.0"
         }
     ]
