@@ -4,7 +4,11 @@
     "plugins": [
         {
             "name": "Message Buffer",
-            "manifest": "manifest.json"
+            "description": "Holds the last 3 messages.",
+            "authors": [{"name": "P", "id": "0"}],
+            "main": "index.js",
+            "hash": "dummyhash",
+            "version": "1.0.0"
         }
     ]
 }
