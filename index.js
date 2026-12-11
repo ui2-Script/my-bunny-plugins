@@ -1,3 +1,4 @@
+
 import { findByProps } from "@bunny/metro";
 import { instead } from "@bunny/patcher";
 
@@ -6,25 +7,45 @@ export default {
         this.queue = [];
         this.bufferSize = 3;
 
-        this.unpatch = instead("sendMessage", findByProps("sendMessage", "editMessage"), (args) => {
-            const [channelId, message] = args;
-            
-            if (typeof message.content !== "string" || !message.content.trim()) {
-                return;
-            }
+        const messageModule = findByProps("sendMessage", "editMessage");
 
-            this.queue.push({ channelId, message });
+        if (!messageModule || typeof messageModule.sendMessage !== "function") {
+            console.error("[Message Buffer] sendMessage module not found.");
+            return;
+        }
 
-            if (this.queue.length > this.bufferSize) {
-                const toSend = this.queue.shift();
-                return findByProps("sendMessage", "editMessage").sendMessage(toSend.channelId, toSend.message);
-            } else {
-                return new Promise(() => {});
+        this.unpatch = instead(
+            messageModule,
+            "sendMessage",
+            ({ args, original }) => {
+                const [channelId, message] = args;
+
+                if (
+                    !message ||
+                    typeof message.content !== "string" ||
+                    !message.content.trim()
+                ) {
+                    return original(...args);
+                }
+
+                this.queue.push(args);
+
+                if (this.queue.length > this.bufferSize) {
+                    const oldest = this.queue.shift();
+                    return original(...oldest);
+                }
+
+                return undefined;
             }
-        });
+        );
     },
 
     onUnload() {
-        if (this.unpatch) this.unpatch();
+        if (this.unpatch) {
+            this.unpatch();
+            this.unpatch = null;
+        }
+
+        this.queue = [];
     }
 };
