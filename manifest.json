@@ -1,13 +1,7 @@
-
 {
     "name": "Message Buffer",
-    "description": "Holds the last 3 messages. Sends the oldest when a new one is typed.",
-    "authors": [
-        {
-            "name": "P",
-            "id": "0"
-        }
-    ],
+    "description": "Holds the last 3 messages.",
+    "authors": [{"name": "P", "id": "0"}],
     "main": "index.js",
     "version": "1.0.0"
 }
