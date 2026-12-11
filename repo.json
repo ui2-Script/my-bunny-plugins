@@ -1,0 +1,13 @@
+{
+    "name": "My Private Plugins",
+    "description": "Custom plugins",
+    "plugins": [
+        {
+            "name": "Message Buffer",
+            "description": "Holds the last 3 messages.",
+            "authors": [{"name": "P", "id": "0"}],
+            "main": "index.js",
+            "version": "1.0.0"
+        }
+    ]
+}
